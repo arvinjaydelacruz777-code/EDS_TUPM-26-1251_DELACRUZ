@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+    <h2>ENV-01 Research Sign In</h2>
+    <p style="font-size:0.85rem; color:#94a3b8;">Thermal Inversion & CO Trapping Portal</p>
+    <form method="POST">
+        <label>Username</label><br>
+        <input type="text" name="username" required style="width:100%; padding:8px; margin:6px 0 12px;"><br>
+        <label>Password</label><br>
+        <input type="password" name="password" required style="width:100%; padding:8px; margin:6px 0 16px;"><br>
+        <button type="submit" style="width:100%; padding:10px; background:#0284c7; color:white; border:none; border-radius:6px; cursor:pointer;">Sign In</button>
+    </form>
+    <p style="margin-top:1rem; font-size:0.85rem;">No account yet? <a href="{{ url_for('signup') }}" style="color:#38bdf8;">Create one here</a></p>
+</div>
+{% endblock %}

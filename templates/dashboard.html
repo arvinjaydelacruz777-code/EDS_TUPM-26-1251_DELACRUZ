@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="position:relative; z-index:1; max-width:1100px; margin:2rem auto; padding:1.5rem; background:rgba(15,23,42,0.92); border-radius:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:1rem;">
+        <div>
+            <h1 style="margin:0;">ENV-01: Thermal Inversion & CO Trapping</h1>
+            <p style="margin:4px 0 0; color:#94a3b8;">Researcher: {{ username }} | Subset: Oct 2004 – Feb 2005 (07:00–19:00)</p>
+        </div>
+        <a href="{{ url_for('signout') }}" style="padding:8px 16px; background:#dc2626; color:white; text-decoration:none; border-radius:6px;">Sign Out</a>
+    </div>
+
+    <h3>1. Statistical Summary (N = {{ stats.total_records }} Hourly Records)</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:1rem; margin-bottom:2rem;">
+        <div style="background:#1e293b; padding:1rem; border-radius:8px;"><strong>Mean CO:</strong><br>{{ stats.mean_co }} mg/m³</div>
+        <div style="background:#1e293b; padding:1rem; border-radius:8px;"><strong>Median CO:</strong><br>{{ stats.median_co }} mg/m³</div>
+        <div style="background:#1e293b; padding:1rem; border-radius:8px;"><strong>Std Dev / IQR:</strong><br>{{ stats.std_co }} / {{ stats.iqr_co }}</div>
+        <div style="background:#1e293b; padding:1rem; border-radius:8px;"><strong>IQR Outliers:</strong><br>{{ stats.outlier_count }} records</div>
+        <div style="background:#1e293b; padding:1rem; border-radius:8px;"><strong>Pearson r (T vs CO):</strong><br>{{ stats.pearson_r }}</div>
+    </div>
+
+    <h3>2. Static Visualizations</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1rem; margin-bottom:2rem;">
+        <img src="{{ url_for('static', filename='outputs/static_1_histogram.png') }}" style="width:100%; border-radius:8px;">
+        <img src="{{ url_for('static', filename='outputs/static_2_boxplot.png') }}" style="width:100%; border-radius:8px;">
+        <img src="{{ url_for('static', filename='outputs/static_3_scatter.png') }}" style="width:100%; border-radius:8px;">
+    </div>
+
+    <h3>3. Interactive Data Animations</h3>
+    <div style="display:grid; grid-template-columns:1fr; gap:1.5rem;">
+        <iframe src="{{ url_for('static', filename='outputs/anim_1_timeseries.html') }}" width="100%" height="500" style="border:none; border-radius:8px; background:white;"></iframe>
+        <iframe src="{{ url_for('static', filename='outputs/anim_2_distribution.html') }}" width="100%" height="500" style="border:none; border-radius:8px; background:white;"></iframe>
+    </div>
+</div>
+{% endblock %}

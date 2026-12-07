@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+    <h2>Create Researcher Account</h2>
+    <form method="POST">
+        <label>Username (3+ characters)</label><br>
+        <input type="text" name="username" required minlength="3" style="width:100%; padding:8px; margin:6px 0 12px;"><br>
+        <label>Password (6+ characters)</label><br>
+        <input type="password" name="password" required minlength="6" style="width:100%; padding:8px; margin:6px 0 16px;"><br>
+        <button type="submit" style="width:100%; padding:10px; background:#059669; color:white; border:none; border-radius:6px; cursor:pointer;">Register</button>
+    </form>
+    <p style="margin-top:1rem; font-size:0.85rem;">Already registered? <a href="{{ url_for('signin') }}" style="color:#38bdf8;">Sign In</a></p>
+</div>
+{% endblock %}
